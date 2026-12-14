@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>Lofi Book · Поддержка</title>
+    <link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="site-name" href="#main">Lofi Book</a>
+            <div id="account-controls" class="account-controls" hidden>
+                <span id="account-label" class="account-name"></span>
+                <button type="button" id="logout" class="quiet-button">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="workspace" aria-label="Поддержка Lofi Book">
+        <section class="chat-panel" aria-label="Чат">
+            <div id="auth-view" class="auth-view">
+                <div class="auth-card">
+                    <h1 id="auth-title">Вход в чат</h1>
+                    <p id="auth-intro" class="muted">Войдите, чтобы написать боту и сохранять переписку.</p>
+                    <form id="auth-form" novalidate>
+                        <label for="username">Логин</label>
+                        <input id="username" name="username" type="text" autocomplete="username"
+                               placeholder="Например, reader" required>
+                        <label for="password">Пароль</label>
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" placeholder="От 8 символов" required>
+                        <p id="auth-error" class="error" role="alert" hidden></p>
+                        <button type="submit" id="auth-submit" class="primary-button">Войти</button>
+                    </form>
+                    <p class="auth-switch">
+                        <span id="auth-switch-caption">Впервые здесь?</span>
+                        <button type="button" id="auth-switch" class="link-button">Создать аккаунт</button>
+                    </p>
+                </div>
+            </div>
+
+            <div id="chat-view" hidden>
+                <div class="chat-toolbar">
+                    <h1>Чат поддержки</h1>
+                    <button type="button" id="clear" class="quiet-button">Очистить чат</button>
+                </div>
+                <div class="conversation">
+                    <div id="message-log" class="message-log" role="log" aria-label="Сообщения" tabindex="0">
+                        <article id="welcome" class="message bot-message">
+                            <span class="message-meta">Бот</span>
+                            <p>Здравствуйте! Я бот магазина Lofi Book. Спросите меня о доставке, оплате, наличии книги или возврате.</p>
+                        </article>
+                    </div>
+                    <p id="typing" class="typing" role="status" hidden>Бот печатает…</p>
+                </div>
+                <form id="message-form" class="composer" novalidate>
+                    <div class="composer-row">
+                        <input id="message" aria-label="Сообщение" name="message" type="text" placeholder="Напишите сообщение…"
+                               autocomplete="off" required aria-describedby="chat-error">
+                        <button type="submit" id="send" class="primary-button">Отправить</button>
+                    </div>
+                    <p id="chat-error" class="error" role="alert" hidden></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="topics" aria-labelledby="topics-title">
+            <h2 id="topics-title">Частые вопросы</h2>
+            <div class="topic-list">
+                <button type="button" class="topic" data-question="Как работает доставка?">Доставка</button>
+                <button type="button" class="topic" data-question="Как узнать статус заказа?">Статус заказа</button>
+                <button type="button" class="topic" data-question="Как проверить наличие книги?">Наличие книг</button>
+                <button type="button" class="topic" data-question="Как вернуть книгу?">Возврат</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
